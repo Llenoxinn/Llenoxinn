@@ -12,6 +12,7 @@ python lab/build_static.py     # the whole profile, then content-hash every imag
 python lab/build_assay.py      # picoGym rack, from data/picoctf.json
 python lab/leetcode.py         # LeetCode Nixie counter, from the public GraphQL API
 python lab/vitals.py           # GitHub scope; needs GITHUB_TOKEN
+python lab/views.py            # visitor counter, from komarev.com (reading adds no view)
 python lab/check_profile.py
 ```
 
@@ -25,8 +26,8 @@ On PowerShell, set the token with `$env:GITHUB_TOKEN`. Keep credentials out of s
 | `build_hero.py` | Hero: Dexter behind the DEX/TER gold blocks, the hanging nameplate, the lab; XED turns the DEX block over | Hero |
 | `panels.py` | Section headers (title on a wall shelf) and the featured project as a painted lab scene | Headers, first card of `PROJECTS` |
 | `rooms.py` | Project drawers, trophy wall, chemical cabinet (stack), contact intercoms | `PROJECTS`, trophies, `STACK`, contact |
-| `console.py` | The readings console: GitHub scope, LeetCode Nixie counter, picoGym tube rack, one tile each | `CONTRIBUTIONS`, `LEETCODE`, `ASSAY` |
-| `vitals.py`, `leetcode.py`, `build_assay.py` | Fetch a reading, save it to `data/`, redraw one console tile | one live block each |
+| `console.py` | The readings console: GitHub scope, LeetCode Nixie counter, picoGym tube rack, one tile each; and the tally counter under the intercoms | `CONTRIBUTIONS`, `LEETCODE`, `ASSAY`, `VISITORS` |
+| `vitals.py`, `leetcode.py`, `build_assay.py`, `views.py` | Fetch a reading, save it to `data/`, redraw one tile | one live block each |
 | `kid.py` | Dexter as a cartoon (warrior cut, browline glasses, crimson gauntlets) and the spill splats | |
 | `toon.py` | Palette (`PHOENIX`), ink outlines, tapered folds, clips, the grain and paper filters | |
 | `notebook.py` | Fonts as outlined paths, `svg_doc`, `<picture>` helpers, README block editing | |
@@ -55,7 +56,9 @@ Then run `python lab/build_static.py` and `python lab/check_profile.py`.
 
 ## Lab rounds
 
-`.github/workflows/lab-rounds.yml` runs hourly at :37 and on edits to `data/picoctf.json`. It refreshes the three console tiles, checks the profile and commits only when a number changes.
+`.github/workflows/lab-rounds.yml` runs hourly at :37 and on edits to `data/picoctf.json`. It refreshes the three console tiles and the visitor counter, checks the profile and commits only when a number changes.
+
+The visitor counter reads komarev.com. The README's invisible hit pixel is what counts a view: GitHub's image proxy loads it on every profile visit, and komarev counts only that proxy's requests, so the hourly read adds nothing. It counts page loads, not people.
 
 ## Painted backplates (optional)
 

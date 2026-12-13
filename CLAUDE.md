@@ -5,7 +5,7 @@ Dexter Juevesano's (@Llenoxinn) GitHub profile, drawn as a cartoon lab in the la
 ## Ground rules
 
 - Never hand-edit generated `assets/`; change the generator and rerun it. `lab/build_lab.py` writes `README.md` too.
-- README blocks between `<!-- NAME:START -->` and `<!-- NAME:END -->` belong to their generators. Preserve all five pairs: `STACK`, `PROJECTS`, `CONTRIBUTIONS`, `LEETCODE`, `ASSAY`. Section order: hero, projects, trophies, stack, readings, contact.
+- README blocks between `<!-- NAME:START -->` and `<!-- NAME:END -->` belong to their generators. Preserve all six pairs: `STACK`, `PROJECTS`, `CONTRIBUTIONS`, `LEETCODE`, `ASSAY`, `VISITORS`. Section order: hero, projects, trophies, stack, readings, contact, then the visitor counter (no header of its own).
 - No Markdown headings: GitHub draws rule lines under them. Section headers are images, wrapped in `<h3>`.
 - XED renames the sections: Projects → Experiments, Trophies → Loot, Stack → Chemicals, Readings → Vitals, Contact → Signal (`TITLES` in `panels.py`). Header lines are (DEXTER, XED) pairs in `rooms.LINES`.
 - Brief copy in plain sentences, in Dexter's voice. One short line per element. No middle-dot strings (`A · B · C`), no `CS @` shorthand, no locale or time-zone strips.
@@ -35,7 +35,7 @@ Dexter Juevesano's (@Llenoxinn) GitHub profile, drawn as a cartoon lab in the la
 
 ## Layout
 
-Below the full-width hero, everything sits on one 760 px column: two 376 cards per row (projects, contact) or three 252 × 300 console tiles; full-column pieces display at `width="760"`. Fixed sizes: project 376 × 104, contact 376 × 92.
+Below the full-width hero, everything sits on one 760 px column: two 376 cards per row (projects, contact) or three 252 × 300 console tiles; full-column pieces display at `width="760"`. Fixed sizes: project 376 × 104, contact and visitor counter 376 × 92.
 
 ## Check changes
 
@@ -49,4 +49,6 @@ Preview light/dark and narrow/wide GitHub-style layouts in Chromium, scrolling t
 
 ## Workflow
 
-Lab rounds run hourly at :37: `vitals.py` and `leetcode.py` save their readings to `lab/data/github.json` and `lab/data/leetcode.json` and redraw only their console tile; edits to `lab/data/picoctf.json` redraw the picoGym rack immediately. A commit happens only when a number changes. Optional secret `LAB_TOKEN` includes private contributions. The portfolio content file is the source for real CTF results and contact details.
+Lab rounds run hourly at :37: `vitals.py`, `leetcode.py` and `views.py` save their readings to `lab/data/github.json`, `lab/data/leetcode.json` and `lab/data/views.json` and redraw only their own tile; edits to `lab/data/picoctf.json` redraw the picoGym rack immediately. A commit happens only when a number changes. Optional secret `LAB_TOKEN` includes private contributions. The portfolio content file is the source for real CTF results and contact details.
+
+Profile views come from komarev.com. The README carries its invisible hit pixel (`console.PIXEL`, the one image allowed an empty `alt`), which GitHub's image proxy loads on every view. komarev counts only requests from that proxy, so `views.py` reads the number without adding one. The count is hits, not unique visitors, and anyone can inflate it. XED calls the counter Witnesses (`console.VISITORS`).
