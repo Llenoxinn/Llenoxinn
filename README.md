@@ -59,3 +59,10 @@
 <a href="https://www.linkedin.com/in/dsjuevesano/"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/contact/linkedin-still-dark.svg?v=f5306ea9"><source media="(prefers-reduced-motion: reduce)" srcset="assets/contact/linkedin-still-light.svg?v=8580838b"><source media="(prefers-color-scheme: dark)" srcset="assets/contact/linkedin-dark.svg?v=ab4f6359"><img src="assets/contact/linkedin-light.svg?v=eff05d79" alt="LinkedIn: linkedin.com/in/dsjuevesano" width="376" height="92"></picture></a>
 <a href="https://github.com/Llenoxinn"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/contact/github-still-dark.svg?v=d1645a0f"><source media="(prefers-reduced-motion: reduce)" srcset="assets/contact/github-still-light.svg?v=bee67eec"><source media="(prefers-color-scheme: dark)" srcset="assets/contact/github-dark.svg?v=3ec9764f"><img src="assets/contact/github-light.svg?v=5e864a3a" alt="GitHub: github.com/Llenoxinn" width="376" height="92"></picture></a>
 </p>
+
+<p align="center">
+<!-- VISITORS:START -->
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/visitors/counter-still-dark.svg?v=7b71a10b"><source media="(prefers-reduced-motion: reduce)" srcset="assets/visitors/counter-still-light.svg?v=7b71a10b"><source media="(prefers-color-scheme: dark)" srcset="assets/visitors/counter-dark.svg?v=7b71a10b"><img src="assets/visitors/counter-light.svg?v=7b71a10b" alt="0 profile views since Dec 2026, counted by komarev.com." width="376" height="92"></picture>
+<!-- VISITORS:END -->
+<img src="https://komarev.com/ghpvc/?username=Llenoxinn&amp;style=pixel" alt="" width="1" height="1">
+</p>

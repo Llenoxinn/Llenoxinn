@@ -3,9 +3,9 @@
 
 Light theme is DEXTER, dark theme is XED. Every picture ships -light and -dark; anything
 that moves also ships a -still twin for reduced motion; full-column pieces also ship a
--narrow layout for phones. The five generated blocks (STACK, PROJECTS, CONTRIBUTIONS,
-LEETCODE, ASSAY) are written here too; the hourly lab rounds then refresh the three live
-ones through console.write_live().
+-narrow layout for phones. The six generated blocks (STACK, PROJECTS, CONTRIBUTIONS,
+LEETCODE, ASSAY, VISITORS) are written here too; the hourly lab rounds then refresh the
+live ones through console.write_live() and console.write_views().
 
     python lab/build_lab.py
 """
@@ -132,6 +132,13 @@ def main():
 
 <p align="center">
 {chr(10).join(contacts)}
+</p>
+
+<p align="center">
+<!-- VISITORS:START -->
+{console.views_block()}
+<!-- VISITORS:END -->
+<img src="{esc(console.PIXEL)}" alt="" width="1" height="1">
 </p>
 """
     README.write_text(text, encoding="utf-8")

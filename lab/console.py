@@ -319,6 +319,113 @@ def write_live(kind):
     return replace_block(BLOCKS[kind], live_block(kind))
 
 
+# ------------------------------------------------------------------ visitor counter
+
+# The hit pixel GitHub's image proxy loads with every profile view. komarev.com counts a view
+# only when the github-camo proxy asks, so lab/views.py can read the number without adding one.
+COUNTER = "https://komarev.com/ghpvc/?username=Llenoxinn"
+PIXEL = COUNTER + "&style=pixel"
+VISITORS = ("Visitors", "Witnesses")                              # (DEXTER, XED)
+SINCE = ("Counted since {}.", "Watching since {}.")   # (DEXTER, XED)
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def views_data():
+    return json.loads((DATA / "views.json").read_text(encoding="utf-8"))
+
+
+def tally(theme, animate=True):
+    """A mechanical tally counter screwed to the lab wall beside the intercoms: number drums
+    behind a window, a plunger on top that clicks now and then, and the label under glass.
+    The drums roll into place on twos; the finished count is the base frame."""
+    from notebook import fit
+    xed = theme == "dark"
+    W, H = 376, 92
+    uid = f"vc{theme[0]}{int(animate)}"
+    ts = Typesetter(uid)
+    v = views_data()
+    n = v["views"]
+    yy, mm = (int(p) for p in v["since"].split("-")[:2])
+    since = f"{MONTHS[mm - 1]} {yy}"
+    s = [lab_wall(0, 0, W, H, xed)]
+    # the plunger stands on the housing; drawn first so the housing covers its foot
+    px = 70
+    cap = (f'<rect x="{px - 5}" y="5" width="10" height="14" fill="{STEEL_LT}" stroke="{INK}" stroke-width="2"/>'
+           f'<rect x="{px - 16}" y="1.5" width="32" height="8" rx="3" fill="{C["crimson"] if not xed else C["oxblood"]}" stroke="{INK}" stroke-width="2.2"/>'
+           + fold([(px - 11, 4), (px + 6, 4)], 1.8, "#FFFFFF"))
+    if animate:
+        cap = (f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 -1;0 0;0 0" keyTimes="0;.03;.06;.09;1" '
+               f'calcMode="discrete" dur="6s" begin=".3s" repeatCount="indefinite"/>{cap}</g>')
+    s.append(cap)
+    box = rpoly([(10, 16), (W - 12, 16), (W - 12, H - 8), (10, H - 8)], 10)
+    s.append(f'<path d="{box}" fill="{INK}" transform="translate(4 4)"/>')
+    s.append(inked(box, STEEL_LT if not xed else "#3A4152", 3, extra=clipped(f"vb{uid}", box,
+             f'<rect x="0" y="{H - 30}" width="{W}" height="30" fill="{INK}" opacity=".14"/>')))
+    s.append(fold([(26, 20), (W / 2, 19), (W - 28, 20)], 2.4, "#FFFFFF"))
+    for x, y in ((18, 24), (W - 20, 24), (18, H - 16), (W - 20, H - 16)):
+        s.append(bolt(x, y, 2.6))
+    # number drums behind a window
+    digits = f"{n:06d}"
+    dw, dh, gap = 20, 40, 2
+    wx, wy = 28, 30
+    ww = len(digits) * dw + (len(digits) - 1) * gap + 8
+    s.append(f'<rect x="{wx - 4}" y="{wy - 4}" width="{ww + 8}" height="{dh + 16}" rx="5" fill="{STEEL}" stroke="{INK}" stroke-width="2.6"/>')
+    win = f"M{wx},{wy} h{ww} v{dh + 8} h{-ww}z"
+    rnd = random.Random(13)
+    g = [f'<rect x="{wx}" y="{wy}" width="{ww}" height="{dh + 8}" fill="{INK}"/>']
+    for i, d in enumerate(digits):
+        dx = wx + 4 + i * (dw + gap)
+        g.append(f'<rect x="{dx}" y="{wy}" width="{dw}" height="{dh + 8}" fill="#1E2233"/>')
+        prev, nxt = str((int(d) + 9) % 10), str((int(d) + 1) % 10)
+        g.append(ts.text(nxt, "body-bold", 24, dx + dw / 2, wy + 2, "#C9C2AE", anchor="middle", opacity=".35")[0])
+        g.append(ts.text(prev, "body-bold", 24, dx + dw / 2, wy + dh + 30, "#C9C2AE", anchor="middle", opacity=".35")[0])
+        seq = [str(rnd.randint(0, 9)) for _ in range(3 + i)] + [d] if animate else [d]
+        g.append(frames_text(ts, seq, "body-bold", 24, dx + dw / 2, wy + dh / 2 + 13, C["bone"], .45, step=.07))
+    # the drums are round: dark at the top and bottom of the window, a glint across the middle
+    g.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="9" fill="#000" opacity=".55"/>'
+             f'<rect x="{wx}" y="{wy + dh - 1}" width="{ww}" height="9" fill="#000" opacity=".55"/>'
+             f'<rect x="{wx}" y="{wy + 9}" width="{ww}" height="3" fill="#000" opacity=".25"/>'
+             f'<rect x="{wx}" y="{wy + dh - 4}" width="{ww}" height="3" fill="#000" opacity=".25"/>')
+    s.append(clipped(f"vw{uid}", win, "".join(g)))
+    s.append(f'<path d="{win}" fill="none" stroke="{INK}" stroke-width="2.4"/>')
+    s.append(f'<path d="M{wx + ww - 40},{wy} l-18,{dh + 8}" stroke="#FFFFFF" stroke-width="7" opacity=".14"/>')
+    # the label under glass, as on the intercoms
+    gx, gy = wx + ww + 14, 30
+    gw, gh = W - 24 - gx, 44
+    title, line = VISITORS[xed], SINCE[xed].format(since)
+    s.append(f'<rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="4" fill="{C["bone"]}" stroke="{INK}" stroke-width="2.4"/>')
+    s.append(ts.text(title, "body-bold", 17, gx + 10, gy + 20, INK)[0])
+    s.append(ts.text(line, "body", fit(line, "body", 11.5, gw - 20), gx + 10, gy + 36, "#3A4152")[0])
+    s.append(f'<path d="M{gx + gw - 40},{gy} l-24,{gh}" stroke="#FFFFFF" stroke-width="8" opacity=".35"/>')
+    if xed:   # mess on the housing's corners only: acid down the right end, a burn by the drums
+        import kid
+        s.append(kid.splat(W - 24, 20, 6, 21, drips=1, run=1.3))
+        s.append(scorch(22, H - 14, 10, 17))
+    s.append(tooth(W, H))
+    label = (f"{n:,} profile view{'s' if n != 1 else ''} since {since}, counted by komarev.com.")
+    return svg_doc(W, H, f'<defs>{toon_defs()}</defs>{ts.defs_svg()}' + "".join(s), label), label
+
+
+def views_block():
+    """Draw the tally counter (animated and still, light and dark) and return its README markup."""
+    from notebook import ASSETS, scene, stamp
+    out = ASSETS / "visitors"
+    out.mkdir(parents=True, exist_ok=True)
+    parts, label = [], ""
+    for theme in ("light", "dark"):
+        for animate, tag in ((True, ""), (False, "-still")):
+            svg, label = tally(theme, animate)
+            (out / f"counter{tag}-{theme}.svg").write_text(svg, encoding="utf-8")
+            parts.append(svg)
+    return scene("counter", label, 376, 92, folder="assets/visitors", query="v=" + stamp(*parts))
+
+
+def write_views():
+    """Redraw the tally counter and refill the VISITORS block. True if the README changed."""
+    from notebook import replace_block
+    return replace_block("VISITORS", views_block())
+
+
 if __name__ == "__main__":
     out = ROOT / "lab" / ".runtime" / "preview" / "readme"
     out.mkdir(parents=True, exist_ok=True)

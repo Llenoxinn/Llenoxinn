@@ -14,7 +14,8 @@ from urllib.parse import unquote, urlsplit
 
 from notebook import ROOT, picture, replace_block
 
-MARKERS = {"STACK", "PROJECTS", "CONTRIBUTIONS", "LEETCODE", "ASSAY"}
+PIXEL = "https://komarev.com/ghpvc/?username=Llenoxinn&style=pixel"   # console.PIXEL, the view counter's hit pixel
+MARKERS = {"STACK", "PROJECTS", "CONTRIBUTIONS", "LEETCODE", "ASSAY", "VISITORS"}
 
 
 class References(HTMLParser):
@@ -34,7 +35,7 @@ class References(HTMLParser):
                 self.targets.append(attrs[name])
         if attrs.get("srcset"):
             self.targets.extend(part.strip().split()[0] for part in attrs["srcset"].split(","))
-        if tag == "img":
+        if tag == "img" and attrs.get("src") != PIXEL:   # the hit pixel is invisible: alt="" on purpose
             assert attrs.get("alt", "").strip(), "Image is missing useful alt text"
 
 
