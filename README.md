@@ -43,7 +43,7 @@
 
 <p align="center">
 <!-- CONTRIBUTIONS:START -->
-<a href="https://github.com/Llenoxinn"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/github-still-dark.svg?v=86dd0264"><source media="(prefers-reduced-motion: reduce)" srcset="assets/live/github-still-light.svg?v=86dd0264"><source media="(prefers-color-scheme: dark)" srcset="assets/live/github-dark.svg?v=86dd0264"><img src="assets/live/github-light.svg?v=86dd0264" alt="GitHub contributions for @Llenoxinn: 3176 in the last 12 months, 435 in the last 7 days, current streak 65 days, best 65." width="252" height="308"></picture></a>
+<a href="https://github.com/Llenoxinn"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/github-still-dark.svg?v=82e4e111"><source media="(prefers-reduced-motion: reduce)" srcset="assets/live/github-still-light.svg?v=82e4e111"><source media="(prefers-color-scheme: dark)" srcset="assets/live/github-dark.svg?v=82e4e111"><img src="assets/live/github-light.svg?v=82e4e111" alt="GitHub contributions for @Llenoxinn: 3197 in the last 12 months, 456 in the last 7 days, current streak 65 days, best 65." width="252" height="308"></picture></a>
 <!-- CONTRIBUTIONS:END -->
 <!-- LEETCODE:START -->
 <a href="https://leetcode.com/u/Acetylsphae/"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/live/leetcode-still-dark.svg?v=f1b32882"><source media="(prefers-reduced-motion: reduce)" srcset="assets/live/leetcode-still-light.svg?v=f1b32882"><source media="(prefers-color-scheme: dark)" srcset="assets/live/leetcode-dark.svg?v=f1b32882"><img src="assets/live/leetcode-light.svg?v=f1b32882" alt="LeetCode @Acetylsphae: 46 problems solved (34 easy, 11 medium, 1 hard) over 18 active days." width="252" height="308"></picture></a>
@@ -62,7 +62,7 @@
 
 <p align="center">
 <!-- VISITORS:START -->
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/visitors/counter-still-dark.svg?v=7b71a10b"><source media="(prefers-reduced-motion: reduce)" srcset="assets/visitors/counter-still-light.svg?v=7b71a10b"><source media="(prefers-color-scheme: dark)" srcset="assets/visitors/counter-dark.svg?v=7b71a10b"><img src="assets/visitors/counter-light.svg?v=7b71a10b" alt="0 profile views since Dec 2026, counted by komarev.com." width="376" height="92"></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/visitors/counter-still-dark.svg?v=e82618e4"><source media="(prefers-reduced-motion: reduce)" srcset="assets/visitors/counter-still-light.svg?v=e82618e4"><source media="(prefers-color-scheme: dark)" srcset="assets/visitors/counter-dark.svg?v=e82618e4"><img src="assets/visitors/counter-light.svg?v=e82618e4" alt="27 profile views since Dec 2026, counted by komarev.com." width="376" height="92"></picture>
 <!-- VISITORS:END -->
 <img src="https://komarev.com/ghpvc/?username=Llenoxinn&amp;style=pixel" alt="" width="1" height="1">
 </p>

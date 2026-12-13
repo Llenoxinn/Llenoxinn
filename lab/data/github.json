@@ -1,8 +1,8 @@
 {
  "_how": "Written by lab/vitals.py every lab round. grid: 'week,day' -> GitHub shade level 0-4 (26 weeks, Sunday first).",
  "user": "Llenoxinn",
- "total": 3176,
- "last7": 435,
+ "total": 3197,
+ "last7": 456,
  "streak": 65,
  "best": 65,
  "weeks": 26,
@@ -180,8 +180,8 @@
   "24,2": 4,
   "24,3": 3,
   "24,4": 3,
-  "24,5": 2,
+  "24,5": 3,
   "24,6": 4,
-  "25,0": 3
+  "25,0": 4
  }
 }
