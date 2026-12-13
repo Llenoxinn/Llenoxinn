@@ -1,5 +1,5 @@
 # Lab rounds: keeps the readings console current (one tile per source).
-#   hourly: GitHub contributions and LeetCode
+#   hourly: GitHub contributions, LeetCode and profile views
 #   on push to lab/data/picoctf.json: the picoGym rack is redrawn right away
 name: Lab rounds
 
@@ -48,6 +48,10 @@ jobs:
           # add a fine-grained token as the LAB_TOKEN secret.
           GITHUB_TOKEN: ${{ secrets.LAB_TOKEN || secrets.GITHUB_TOKEN }}
         run: python lab/vitals.py
+
+      - name: Visitor counter
+        if: github.event_name != 'push'
+        run: python lab/views.py
 
       - name: Check the profile before filing
         run: python lab/check_profile.py
