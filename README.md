@@ -62,7 +62,7 @@
 
 <p align="center">
 <!-- VISITORS:START -->
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/visitors/counter-still-dark.svg?v=aae65e5b"><source media="(prefers-reduced-motion: reduce)" srcset="assets/visitors/counter-still-light.svg?v=aae65e5b"><source media="(prefers-color-scheme: dark)" srcset="assets/visitors/counter-dark.svg?v=aae65e5b"><img src="assets/visitors/counter-light.svg?v=aae65e5b" alt="263 profile views since Dec 2026, counted by komarev.com." width="376" height="92"></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/visitors/counter-still-dark.svg?v=e17a0620"><source media="(prefers-reduced-motion: reduce)" srcset="assets/visitors/counter-still-light.svg?v=e17a0620"><source media="(prefers-color-scheme: dark)" srcset="assets/visitors/counter-dark.svg?v=e17a0620"><img src="assets/visitors/counter-light.svg?v=e17a0620" alt="266 profile views since Dec 2026, counted by komarev.com." width="376" height="92"></picture>
 <!-- VISITORS:END -->
 <img src="https://komarev.com/ghpvc/?username=Llenoxinn&amp;style=pixel" alt="" width="1" height="1">
 </p>
